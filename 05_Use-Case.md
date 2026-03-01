@@ -58,63 +58,63 @@
 flowchart LR
     %% Actor
     Player((사용자))
-
-    %% 1) 계정 관리
-    subgraph AUTH[계정 관리]
+    
+    %% 그룹 1: 시스템 진입
+    subgraph System_Auth [계정 관리]
         direction TB
-        UC01["UC-01 회원가입"]
-        UC02["UC-02 로그인"]
-        UC03["UC-03 로그아웃"]
+        UC01([UC-01 회원가입])
+        UC02([UC-02 로그인])
+        UC03([UC-03 로그아웃])
+    end
+    
+    %% 그룹 2: 로비 (게임 준비)
+    subgraph System_Lobby [로비 / 준비 상태]
+        direction TB
+        UC04([UC-04 캐릭터 생성])
+        UC05([UC-05 게임 시작])
+        UC06([UC-06 캐릭터 리셋])
+        
+        NoteReset>제약: 2차 확인 필수, DB Cascade 삭제] -.-> UC06
+    end
+    
+    %% 그룹 3: 인게임 로직
+    subgraph System_InGame [인게임 핵심 상태 / 조건 : 로그인 상태]
+        direction TB
+        NoteInGame>공통 조건: 캐릭터 데이터 로드 완료] -.-> UC07
+        
+        UC07([UC-07 전투 수행])
+        UC08([UC-08 상점 이용])
+        UC09([UC-09 인벤토리 관리])
+        UC10([UC-10 스킬 조회])
+        UC11([UC-11 스킬 강화])
+        UC12([UC-12 업적 조회])
+        UC13([UC-13 수동/자동 저장])
+        
+        %% Include 관계
+        UC07_Inc([전투 행동 및 결과 처리])
+        UC07 -- "|include|" --> UC07_Inc
+        
+        UC08_Inc([아이템/소지 골드 조회])
+        UC08 -- "|include|" --> UC08_Inc
+        UC09 -- "|include|" --> UC08_Inc
+
+        UC03 -- "|include|" --> UC13
+        
+        %% Extend 관계
+        UC07_Ext1([승리 시: 자동 저장 및 엔딩])
+        UC07_Ext1 -- "|extend|" --> UC07
+        
+        UC08_Ext1([아이템 구매 및 판매])
+        UC08_Ext1 -- "|extend|" --> UC08
+
+        UC11 -- "|extend|" --> UC10
+        UC13 -- "|extend|" --> UC07
+        
+        %% 트랜잭션 메모
+        NoteShop>중요: 재화/아이템 트랜잭션 동시 처리] -.-> UC08_Ext1
     end
 
-    %% 2) 로비 상태
-    subgraph LOBBY[로비 상태]
-        direction TB
-        UC04["UC-04 캐릭터 생성"]
-        UC05["UC-05 게임 시작"]
-        UC06["UC-06 캐릭터 리셋"]
-
-        NoteReset["제약: 2차 확인 필수 / DB Cascade 삭제"] -.-> UC06
-    end
-
-    %% 3) 인게임 상태
-    subgraph INGAME[인게임 상태 - 로그인 필요]
-        direction TB
-
-        UC07["UC-07 전투 수행"]
-        UC08["UC-08 상점 이용"]
-        UC09["UC-09 인벤토리 관리"]
-        UC10["UC-10 스킬 조회"]
-        UC11["UC-11 스킬 강화"]
-        UC12["UC-12 업적 조회"]
-        UC13["UC-13 저장 (수동/자동)"]
-        UC14["UC-14 로드"]
-        UC15["UC-15 프로그램 종료"]
-
-        %% 공통 조건
-        NoteLogin["조건: 로그인 상태"] -.-> UC07
-        NoteLoad["조건: 캐릭터 데이터 로드 완료"] -.-> UC07
-
-        %% include 관계
-        UC07 -->|include| UC07_Inc["전투 행동 및 결과 처리"]
-        UC08 -->|include| UC08_Inc["아이템 목록 / 소지 골드 조회"]
-        UC09 -->|include| UC09_Inc["보유 아이템 / 장착 상태 조회"]
-        UC03 -->|include| UC13
-
-        %% extend 관계
-        UC11 -->|extend| UC10
-        UC13 -->|extend| UC07
-
-        Ending["엔딩 출력"]
-        Ending -->|extend| UC07
-
-        ShopAction["아이템 구매 / 판매"]
-        ShopAction -->|extend| UC08
-
-        NoteShop["중요: 재화 / 아이템 트랜잭션 동시 처리"] -.-> ShopAction
-    end
-
-    %% 사용자 연결
+    %% 사용자 연결선 (가독성을 위해 대표 기능만 연결)
     Player --- UC01
     Player --- UC02
     Player --- UC05
