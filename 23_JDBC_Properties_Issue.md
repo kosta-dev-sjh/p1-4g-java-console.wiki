@@ -22,4 +22,4 @@
 3. AWS RDS의 Master password 수정
 
 ## 결과
-- db.properties이 같이 올라가지않아 보안 정보 유출을 막음
+- db.properties 파일이 같이 올라가지않아 보안 정보 유출을 막음
