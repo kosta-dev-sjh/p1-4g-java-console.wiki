@@ -32,6 +32,7 @@ Java 콘솔 기반 로그인/캐릭터 관리형 텍스트 턴제 RPG
 
 ### 5. Trouble Shooting
 - [20_Troubleshooting_Home](./20_Troubleshooting_Home)
+- [23_JDBC_Properties_Issue](./23_JDBC_Properties_Issue)
 
 ---
 
