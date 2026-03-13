@@ -30,6 +30,9 @@ Java 콘솔 기반 로그인/캐릭터 관리형 텍스트 턴제 RPG
 - [09_ERD](./09_ERD)
 - [10_Class-Diagram](./10_Class-Diagram)
 
+### 5. Trouble Shooting
+- [20_Troubleshooting_Home ----](./20_Troubleshooting_Home ----)
+
 ---
 
 ## Team
