@@ -38,6 +38,7 @@ Java 콘솔 기반 로그인/캐릭터 관리형 텍스트 턴제 RPG
 - [23_JDBC_Properties_Issue](./23_JDBC_Properties_Issue)
 - [24_Git_Collaboration_Overwrite_Issue](./24_Git_Collaboration_Overwrite_Issue)
 - [25_Jira_Workflow_Status_Issue](./25_Jira_Workflow_Status_Issue)
+- [26_IDE_Build_Resource_Path_Issue](./26_IDE_Build_Resource_Path_Issue)
 ---
 
 ## Team
