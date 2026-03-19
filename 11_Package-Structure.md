@@ -3,33 +3,35 @@
 ## 패키지 구조
 
 ```text
-app.mvc
+com.kosta.console_rpg
+│
 ├─ controller
 │  ├─ UserController
 │  ├─ HeroController
 │  ├─ BattleController
 │  ├─ ShopController
 │  ├─ InventoryController
-│  └─ QuestController
+│  ├─ QuestController
+│  └─ SkillController
 │
 ├─ exception
-│  ├─ LoginException
-│  └─ GameException
+│  ├─ DuplicationException
+│  ├─ GameException
+│  ├─ LoginFailException
+│  ├─ NotEnoughGemException
+│  ├─ NotEnoughHpException
+│  └─ NotEnoughMpException
 │
 ├─ model
+│  │
 │  ├─ dao
-│  │  ├─ UserDAO
-│  │  ├─ UserDAOImpl
-│  │  ├─ HeroDAO
-│  │  ├─ HeroDAOImpl
-│  │  ├─ InventoryDAO
-│  │  ├─ InventoryDAOImpl
-│  │  ├─ MonsterDAO
-│  │  ├─ MonsterDAOImpl
-│  │  ├─ QuestDAO
-│  │  ├─ QuestDAOImpl
-│  │  ├─ ShopDAO
-│  │  └─ ShopDAOImpl
+│  │  ├─ UserDAO / UserDAOImpl
+│  │  ├─ HeroDAO / HeroDAOImpl
+│  │  ├─ InventoryDAO / InventoryDAOImpl
+│  │  ├─ MonsterDAO / MonsterDAOImpl
+│  │  ├─ QuestDAO / QuestDAOImpl
+│  │  ├─ ShopDAO / ShopDAOImpl
+│  │  └─ SkillDAO / SkillDAOImpl
 │  │
 │  ├─ dto
 │  │  ├─ UserDTO
@@ -40,44 +42,50 @@ app.mvc
 │  │  ├─ HeroSkillDTO
 │  │  ├─ MonsterDTO
 │  │  ├─ QuestDTO
-│  │  ├─ QuestIngDTO
-│  │  └─ ShopDTO
+│  │  ├─ ShopDTO
+│  │  ├─ BattleHeroDTO
+│  │  ├─ BattlePotionDTO
+│  │  └─ BattleActionResultDTO
 │  │
-│  ├─ service
-│  │  ├─ UserService
-│  │  ├─ BattleService
-│  │  ├─ HeroService
-│  │  ├─ InventoryService
-│  │  ├─ QuestService
-│  │  └─ ShopService
+│  ├─ enums
+│  │  ├─ BattleActionType
+│  │  ├─ BattleResult
+│  │  └─ RewardResult
 │  │
-│  └─ enums
-│     ├─ ItemType
-│     ├─ ItemGrade
-│     ├─ BattleResult
-│     └─ QuestType
+│  └─ service
+│     ├─ UserService
+│     ├─ HeroService
+│     ├─ BattleService
+│     ├─ InventoryService
+│     ├─ QuestService
+│     ├─ ShopService
+│     └─ SkillService
 │
 ├─ session
 │  └─ LoginSession
 │
 ├─ util
-│  ├─ DBManager
+│  ├─ EncryptUtil
 │  ├─ InputUtil
-│  ├─ RandomUtil
-│  └─ DiceUtil
+│  └─ RandomUtil
 │
 ├─ view
 │  ├─ StartView
+│  ├─ LoginView
 │  ├─ UserView
 │  ├─ HeroView
 │  ├─ InventoryView
 │  ├─ BattleView
 │  ├─ ShopView
-│  └─ QuestView
+│  ├─ QuestView
+│  ├─ SkillUpgradeView
+│  ├─ StageView
+│  ├─ StoryView
+│  ├─ FailView
+│  ├─ skillView
+│  ├─ MainView
+│  └─ MainApp
 │
-├─ resources
-│  └─ db.properties
-│
-└─ run
-   └─ Main
+└─ resources
+   └─ db.properties
 ```
