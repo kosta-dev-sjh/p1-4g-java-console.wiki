@@ -6,7 +6,7 @@
 | --- | --- | --- | --- | --- | --- |
 | user_id | INT | PK | N | AUTO_INCREMENT | 사용자 고유 식별자 |
 | user_login_id | VARCHAR(30) | UK | N |  | 로그인 아이디 (중복 불가) |
-| user_pwd | VARCHAR(50) |  | N |  | 암호화된 비밀번호 |
+| user_pwd | VARCHAR(64) |  | N |  | SHA-256 비밀번호 |
 | user_name | VARCHAR(10) |  | N |  | 게임 내 닉네임 |
 | user_created_at | DATETIME |  | N | CURRENT_TIMESTAMP | 사용자 계정 생성 일시 |
 
